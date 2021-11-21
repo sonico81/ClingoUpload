@@ -1,0 +1,31 @@
+﻿@model ClingoUpload.RouteConfig
+
+@{
+    Layout = "~/Views/Shared/_PartialPage.cshtml";
+    ViewBag.Title = "Home";
+    if (Session["cus_ID"] == null)
+    {
+        Response.Redirect("~/Login/Index");
+    }
+}
+<!--linkText, actionName, controllerName, routeValues, htmlAttributes-->
+@foreach (var FormLevel in ClingoUpload.Models.GlobalVariable.UserLevel)
+{
+    string divName = "div" + FormLevel.View;
+    string Color = FormLevel.Color;
+    if (FormLevel.Excel)
+    {
+        <a href="@Url.Action("Vista", FormLevel.Controller, new { Destination = FormLevel.View })">
+            <div id="@divName" class="btn @Color d-inline-block m-3 HomeMenu">@FormLevel.Name</div>
+        </a>
+    }
+    else
+    {
+        <a href="@Url.Action("Index", FormLevel.Controller)">
+            <div id="@divName" class="btn @Color d-inline-block m-3 HomeMenu">@FormLevel.Name</div>
+        </a>
+    }
+}
+
+
+

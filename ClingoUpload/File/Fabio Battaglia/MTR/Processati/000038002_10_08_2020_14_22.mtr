@@ -1,0 +1,473 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<METRONFile Type="Record" Version="2.0.1">
+  <Application Name="Ansur" Version="3.1.4">
+    <Kernel Name="CTestExecutive" Version="1.2.0" />
+    <Interface Name="XML Parser" Version="2.0.1" />
+    <PlugIn Name="ESA615" Version="1.0.3" />
+  </Application>
+  <Template Name="IEC62353-Diretto Classe1-B">
+    <TemplateData>
+      <TestElement ID="1">
+        <PlugIn Name="ESA615" TestID="100" />
+        <Info>
+          <Type>Autosequence</Type>
+          <Name>Autosequence</Name>
+          <Procedure Format="2"></Procedure>
+        </Info>
+        <ExpectedResult>
+          <Standard AlphaName="Ansur" CompleteName="User defined">
+            <Limit Key="::ST">
+              <Unit></Unit>
+            </Limit>
+          </Standard>
+        </ExpectedResult>
+        <PlugInData PlugIn="ESA615">
+          <EnableBtn Skip="True" NA="True" Step="True" />
+          <ModuleOptions Sep="False" Exp="False" Stop="False" Override="True">
+            <PlugInData PlugIn="ESA615">
+              <ModuleSetup>
+                <Module ID="1" Class="1" Leads="1" FirstLead="1">
+                  <Item Name="Module Code" Ord="1" Caption="A.P.Name" Required="True" Key="True">Funz.1</Item>
+                  <Item Name="Serial No." Ord="2" Caption="Serial No." Required="True" />
+                  <Item Name="Type" Ord="3" Caption="Type" />
+                </Module>
+              </ModuleSetup>
+            </PlugInData>
+          </ModuleOptions>
+          <TestOptions MAPPolarity="0" PLConfiguration="0" Duration="60" PowerOff="1">
+            <Run Opt="True" HaltOnFail="True" MultiPE="False" TotalLeakage="False" MeasType="0" TestVoltage="0" AppliedParts="0" />
+            <StopOnPC Before="False" After="False" />
+            <Delay On="5" Off="3" PolaritySwitchingDelay="2" />
+          </TestOptions>
+        </PlugInData>
+        <TestElement ID="2">
+          <PlugIn Name="AVPI" TestID="400" />
+          <Info>
+            <Type>General List</Type>
+            <Name>General List</Name>
+            <Procedure Format="2"></Procedure>
+          </Info>
+          <ExpectedResult>
+            <Standard AlphaName="Ansur" CompleteName="User defined" />
+          </ExpectedResult>
+          <PlugInData PlugIn="AVPI">
+            <TestGuideSettings>
+              <EnableBtn Skip="True" NA="True" />
+            </TestGuideSettings>
+            <Steps>
+              <Options>
+                <Option ID="1">Value</Option>
+              </Options>
+              <Step Key="S1" Type="6" Required="True">
+                <Description>Operator ID</Description>
+                <Option ID="1" />
+              </Step>
+            </Steps>
+          </PlugInData>
+        </TestElement>
+        <TestElement ID="3">
+          <PlugIn Name="ESA615" TestID="300" />
+          <Info>
+            <Type>Resistenza conduttore di terra</Type>
+            <Name>Resistenza conduttore di terra</Name>
+            <Procedure Format="2"></Procedure>
+          </Info>
+          <ExpectedResult>
+            <Standard AlphaName="Ansur" CompleteName="User defined">
+              <Limit Key="::ST">
+                <Unit>Ohm</Unit>
+                <Value Type="High">0.3</Value>
+              </Limit>
+            </Standard>
+          </ExpectedResult>
+          <PlugInData PlugIn="ESA615">
+            <EnableBtn Skip="True" NA="True" Step="True" />
+            <ResOptions MeasType="0" SkipCalibration="0" />
+          </PlugInData>
+        </TestElement>
+        <TestElement ID="4">
+          <PlugIn Name="ESA615" TestID="800" />
+          <Info>
+            <Type>Resistenza dell'isolamento</Type>
+            <Name>Resistenza dell'isolamento</Name>
+            <Procedure Format="2"></Procedure>
+          </Info>
+          <ExpectedResult>
+            <Standard AlphaName="Ansur" CompleteName="User defined">
+              <Limit Key="::ST">
+                <Unit>MOhm</Unit>
+              </Limit>
+            </Standard>
+          </ExpectedResult>
+          <PlugInData PlugIn="ESA615">
+            <EnableBtn Skip="True" NA="True" Step="True" />
+            <ModuleOptions Sep="False" Exp="False" Stop="False" Override="True">
+              <PlugInData PlugIn="ESA615">
+                <ModuleSetup />
+              </PlugInData>
+            </ModuleOptions>
+            <TestOptions MAPPolarity="0" PLConfiguration="0" Duration="60" PowerOff="1">
+              <Run Opt="True" HaltOnFail="True" MultiPE="False" TotalLeakage="False" MeasType="0" TestVoltage="0" AppliedParts="0" />
+              <StopOnPC Before="False" After="False" />
+              <Delay On="5" Off="3" PolaritySwitchingDelay="2" />
+            </TestOptions>
+          </PlugInData>
+          <TestElement ID="5">
+            <PlugIn Name="ESA615" TestID="810" />
+            <Info>
+              <Type>Resistenza dell'isolamento</Type>
+              <Parameter>Da alimentazione a conduttore di terra</Parameter>
+              <Name>Da alimentazione a conduttore di terra</Name>
+              <Procedure Format="2"></Procedure>
+            </Info>
+            <ExpectedResult>
+              <Standard AlphaName="Ansur" CompleteName="User defined">
+                <Limit Key="::ST">
+                  <Unit>MOhm</Unit>
+                </Limit>
+              </Standard>
+            </ExpectedResult>
+          </TestElement>
+          <TestElement ID="6">
+            <PlugIn Name="ESA615" TestID="830" />
+            <Info>
+              <Type>Resistenza dell'isolamento</Type>
+              <Parameter>Da Alimentazione a parti applicate</Parameter>
+              <Name>Da Alimentazione a parti applicate</Name>
+              <Procedure Format="2"></Procedure>
+            </Info>
+            <ExpectedResult>
+              <Standard AlphaName="Ansur" CompleteName="User defined">
+                <Limit Key="::ST">
+                  <Unit>MOhm</Unit>
+                </Limit>
+              </Standard>
+            </ExpectedResult>
+          </TestElement>
+          <TestElement ID="7">
+            <PlugIn Name="ESA615" TestID="850" />
+            <Info>
+              <Type>Resistenza dell'isolamento</Type>
+              <Parameter>Da Parti applicate verso parte conduttiva accessibile</Parameter>
+              <Name>Da Parti applicate verso parte conduttiva accessibile</Name>
+              <Procedure Format="2"></Procedure>
+            </Info>
+            <ExpectedResult>
+              <Standard AlphaName="Ansur" CompleteName="User defined">
+                <Limit Key="::ST">
+                  <Unit>MOhm</Unit>
+                </Limit>
+              </Standard>
+            </ExpectedResult>
+          </TestElement>
+        </TestElement>
+        <TestElement ID="8">
+          <PlugIn Name="ESA615" TestID="200" />
+          <Info>
+            <Type>Tensione alimentazione</Type>
+            <Name>Tensione alimentazione</Name>
+            <Procedure Format="2"></Procedure>
+          </Info>
+          <ExpectedResult>
+            <Standard AlphaName="Ansur" CompleteName="User defined">
+              <Limit Key="::ST">
+                <Unit>V</Unit>
+              </Limit>
+            </Standard>
+          </ExpectedResult>
+          <PlugInData PlugIn="ESA615">
+            <EnableBtn Skip="True" NA="True" Step="True" />
+            <ModuleOptions Sep="False" Exp="False" Stop="False" Override="True">
+              <PlugInData PlugIn="ESA615">
+                <ModuleSetup />
+              </PlugInData>
+            </ModuleOptions>
+            <TestOptions MAPPolarity="0" PLConfiguration="0" Duration="60" PowerOff="1">
+              <Run Opt="True" HaltOnFail="True" MultiPE="False" TotalLeakage="False" MeasType="0" TestVoltage="0" AppliedParts="0" />
+              <StopOnPC Before="False" After="False" />
+              <Delay On="5" Off="3" PolaritySwitchingDelay="2" />
+            </TestOptions>
+          </PlugInData>
+          <TestElement ID="9">
+            <PlugIn Name="ESA615" TestID="210" />
+            <Info>
+              <Type>Tensione alimentazione</Type>
+              <Parameter>Da Fase a Neutro</Parameter>
+              <Name>Da Fase a Neutro</Name>
+              <Procedure Format="2"></Procedure>
+            </Info>
+            <ExpectedResult>
+              <Standard AlphaName="Ansur" CompleteName="User defined">
+                <Limit Key="::ST">
+                  <Unit>V</Unit>
+                </Limit>
+              </Standard>
+            </ExpectedResult>
+          </TestElement>
+          <TestElement ID="10">
+            <PlugIn Name="ESA615" TestID="220" />
+            <Info>
+              <Type>Tensione alimentazione</Type>
+              <Parameter>Da Neutro a Terra</Parameter>
+              <Name>Da Neutro a Terra</Name>
+              <Procedure Format="2"></Procedure>
+            </Info>
+            <ExpectedResult>
+              <Standard AlphaName="Ansur" CompleteName="User defined">
+                <Limit Key="::ST">
+                  <Unit>V</Unit>
+                </Limit>
+              </Standard>
+            </ExpectedResult>
+          </TestElement>
+          <TestElement ID="11">
+            <PlugIn Name="ESA615" TestID="230" />
+            <Info>
+              <Type>Tensione alimentazione</Type>
+              <Parameter>Da Fase a Terra</Parameter>
+              <Name>Da Fase a Terra</Name>
+              <Procedure Format="2"></Procedure>
+            </Info>
+            <ExpectedResult>
+              <Standard AlphaName="Ansur" CompleteName="User defined">
+                <Limit Key="::ST">
+                  <Unit>V</Unit>
+                </Limit>
+              </Standard>
+            </ExpectedResult>
+          </TestElement>
+        </TestElement>
+        <TestElement ID="12">
+          <PlugIn Name="ESA615" TestID="400" />
+          <Info>
+            <Type>Corrente dispositivo</Type>
+            <Name>Corrente dispositivo</Name>
+            <Procedure Format="2"></Procedure>
+          </Info>
+          <ExpectedResult>
+            <Standard AlphaName="Ansur" CompleteName="User defined">
+              <Limit Key="::ST">
+                <Unit>A</Unit>
+              </Limit>
+            </Standard>
+          </ExpectedResult>
+        </TestElement>
+        <TestElement ID="13">
+          <PlugIn Name="ESA615" TestID="1700" />
+          <Info>
+            <Type>Corrente dispersione diretta dispositivo</Type>
+            <Name>Corrente dispersione diretta dispositivo</Name>
+            <Procedure Format="2"></Procedure>
+          </Info>
+          <ExpectedResult>
+            <Standard AlphaName="Ansur" CompleteName="User defined">
+              <Limit Key="::ST">
+                <Unit>uA</Unit>
+              </Limit>
+            </Standard>
+          </ExpectedResult>
+          <PlugInData PlugIn="ESA615">
+            <EnableBtn Skip="True" NA="True" Step="True" />
+            <ModuleOptions Sep="False" Exp="False" Stop="False" Override="True">
+              <PlugInData PlugIn="ESA615">
+                <ModuleSetup />
+              </PlugInData>
+            </ModuleOptions>
+            <TestOptions MAPPolarity="0" PLConfiguration="0" Duration="60" PowerOff="1">
+              <Run Opt="True" HaltOnFail="True" MultiPE="False" TotalLeakage="False" MeasType="0" TestVoltage="0" AppliedParts="0" />
+              <StopOnPC Before="False" After="False" />
+              <Delay On="5" Off="3" PolaritySwitchingDelay="2" />
+            </TestOptions>
+          </PlugInData>
+          <TestElement ID="14">
+            <PlugIn Name="ESA615" TestID="1720" />
+            <Info>
+              <Type>Corrente dispersione diretta dispositivo</Type>
+              <Parameter>Terra Aperta</Parameter>
+              <Name>Terra Aperta</Name>
+              <Procedure Format="2"></Procedure>
+            </Info>
+            <ExpectedResult>
+              <Standard AlphaName="Ansur" CompleteName="User defined">
+                <Limit Key="::ST">
+                  <Unit>uA</Unit>
+                  <Value Type="High">500</Value>
+                </Limit>
+              </Standard>
+            </ExpectedResult>
+          </TestElement>
+          <TestElement ID="15">
+            <PlugIn Name="ESA615" TestID="1740" />
+            <Info>
+              <Type>Corrente dispersione diretta dispositivo</Type>
+              <Parameter>Terra aperta, polarità inversa</Parameter>
+              <Name>Terra aperta, polarità inversa</Name>
+              <Procedure Format="2"></Procedure>
+            </Info>
+            <ExpectedResult>
+              <Standard AlphaName="Ansur" CompleteName="User defined">
+                <Limit Key="::ST">
+                  <Unit>uA</Unit>
+                  <Value Type="High">500</Value>
+                </Limit>
+              </Standard>
+            </ExpectedResult>
+          </TestElement>
+        </TestElement>
+      </TestElement>
+    </TemplateData>
+  </Template>
+  <Setup>
+    <ServiceEvents />
+    <Standard AlphaName="Ansur" CompleteName="User defined" />
+    <DUT>
+      <Item Name="Serial Number" Ord="1" Caption="Serial Number" Required="True" Key="True">hrp000328787</Item>
+      <Item Name="Equipment Number" Ord="2" Caption="Appliance Code">38002</Item>
+      <Item Name="Manufacturer" Ord="3" Caption="Manufacturer">hill/rom</Item>
+      <Item Name="Model" Ord="4" Caption="Model">avantguard</Item>
+      <Item Name="Location" Ord="5" Caption="Location">cardiologia</Item>
+      <Item Name="Other" Ord="6" Caption="Other"></Item>
+    </DUT>
+    <TestInstruments>
+      <MTIData PlugIn="ESA615" ID="1">
+        <Type>ESA615</Type>
+        <SerialNumber>3759050</SerialNumber>
+        <Version>3.01.03</Version>
+        <CalibrationDate>01/17/2020</CalibrationDate>
+      </MTIData>
+    </TestInstruments>
+  </Setup>
+  <Record>
+    <TestData>
+      <Status>Passed</Status>
+      <Date Year="2020" Month="08" Day="10" Hour="14" Min="22" Sec="52" />
+    </TestData>
+    <ResultData>
+      <ResultItem ElementID="1">
+        <Status>Passed</Status>
+        <Comment>Calibration Technician :: SLT
+Classification of Instrument :: I
+Name of the Standard :: IEC62353-Direct
+
+</Comment>
+        <PlugInData PlugIn="ESA615">
+          <ModuleSetup>
+            <Module ID="1" Class="1" Leads="1" FirstLead="1">
+              <Item Name="Module Code" Ord="1" Caption="A.P.Name" Required="True" Key="True">Funz.1</Item>
+              <Item Name="Serial No." Ord="2" Caption="Serial No." Required="True" />
+              <Item Name="Type" Ord="3" Caption="Type" />
+            </Module>
+          </ModuleSetup>
+        </PlugInData>
+        <ResultItem ElementID="2">
+          <Status>Passed</Status>
+          <Measurement Key="S1">
+            <Description>Operator ID</Description>
+            <Value Type="Text">Tommaso Girolamodibari</Value>
+            <Status>Passed</Status>
+            <StepType>6</StepType>
+          </Measurement>
+        </ResultItem>
+        <ResultItem MTI="1" ElementID="3">
+          <Status>Passed</Status>
+          <Measurement Key="::ST">
+            <Description>Resistenza conduttore di terra</Description>
+            <Value Type="Float">0.000</Value>
+            <Unit>Ohm</Unit>
+            <Status>Passed</Status>
+          </Measurement>
+        </ResultItem>
+        <ResultItem ElementID="4">
+          <Status>Passed</Status>
+          <ResultItem MTI="1" ElementID="5">
+            <Status>Passed</Status>
+            <Measurement Key="::ST">
+              <Description>Da alimentazione a conduttore di terra</Description>
+              <Value Type="Float">999</Value>
+              <Unit>MOhm</Unit>
+              <Status>Passed</Status>
+            </Measurement>
+          </ResultItem>
+          <ResultItem MTI="1" ElementID="6">
+            <Status>Passed</Status>
+            <Measurement Key="::ST">
+              <Description>Da Alimentazione a parti applicate</Description>
+              <Value Type="Float">999</Value>
+              <Unit>MOhm</Unit>
+              <Status>Passed</Status>
+            </Measurement>
+          </ResultItem>
+          <ResultItem MTI="1" ElementID="7">
+            <Status>Passed</Status>
+            <Measurement Key="::ST">
+              <Description>Da Parti applicate verso parte conduttiva accessibile</Description>
+              <Value Type="Float">999</Value>
+              <Unit>MOhm</Unit>
+              <Status>Passed</Status>
+            </Measurement>
+          </ResultItem>
+        </ResultItem>
+        <ResultItem ElementID="8">
+          <Status>Passed</Status>
+          <ResultItem MTI="1" ElementID="9">
+            <Status>Passed</Status>
+            <Measurement Key="::ST">
+              <Description>Da Fase a Neutro</Description>
+              <Value Type="Float">234.4</Value>
+              <Unit>V</Unit>
+              <Status>Passed</Status>
+            </Measurement>
+          </ResultItem>
+          <ResultItem MTI="1" ElementID="10">
+            <Status>Passed</Status>
+            <Measurement Key="::ST">
+              <Description>Da Neutro a Terra</Description>
+              <Value Type="Float">0.9</Value>
+              <Unit>V</Unit>
+              <Status>Passed</Status>
+            </Measurement>
+          </ResultItem>
+          <ResultItem MTI="1" ElementID="11">
+            <Status>Passed</Status>
+            <Measurement Key="::ST">
+              <Description>Da Fase a Terra</Description>
+              <Value Type="Float">234.2</Value>
+              <Unit>V</Unit>
+              <Status>Passed</Status>
+            </Measurement>
+          </ResultItem>
+        </ResultItem>
+        <ResultItem MTI="1" ElementID="12">
+          <Status>Passed</Status>
+          <Measurement Key="::ST">
+            <Description>Corrente dispositivo</Description>
+            <Value Type="Float">0.1</Value>
+            <Unit>A</Unit>
+            <Status>Passed</Status>
+          </Measurement>
+        </ResultItem>
+        <ResultItem ElementID="13">
+          <Status>Passed</Status>
+          <ResultItem MTI="1" ElementID="14">
+            <Status>Passed</Status>
+            <Measurement Key="::ST">
+              <Description>Terra Aperta</Description>
+              <Value Type="Float">45.4</Value>
+              <Unit>uA</Unit>
+              <Status>Passed</Status>
+            </Measurement>
+          </ResultItem>
+          <ResultItem MTI="1" ElementID="15">
+            <Status>Passed</Status>
+            <Measurement Key="::ST">
+              <Description>Terra aperta, polarità inversa</Description>
+              <Value Type="Float">30.8</Value>
+              <Unit>uA</Unit>
+              <Status>Passed</Status>
+            </Measurement>
+          </ResultItem>
+        </ResultItem>
+      </ResultItem>
+    </ResultData>
+  </Record>
+</METRONFile>

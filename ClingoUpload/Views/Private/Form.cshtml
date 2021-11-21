@@ -1,0 +1,158 @@
+﻿@model ClingoUpload.RouteConfig
+@{
+    ViewBag.Title = "Setting Form";
+    Layout = "~/Views/Shared/_LayoutSetting.cshtml";
+    if (Session["ID"] == null)
+    {
+        Response.Redirect("~/Login/Index");
+    }
+}
+
+<script>
+    $(function () {
+        $.getJSON({
+            url: "@Url.Action("FormLista", "Private")",
+            success: function (result, status, xhr) {
+                //Upload
+                var LstForm = $("<table class=\"table table-hover\">");
+                var tr;
+                for (var i = 0; i < result.length; i++) {
+                    tr = $("<tr>");
+                    tr.append("<td><a href=\"#ModalUpdateFormField\" data-toggle=\"modal\" data-target=\"#UpdateFormField\" data-id=\"" + result[i].ID + "\"  data-nome=\"" + result[i].Name + "\" data-descrizione=\"" + result[i].Description + "\" data-storep=\"" + result[i].StoreProcedure + "\" data-controller=\"" + result[i].Controller + "\" data-view=\"" + result[i].View + "\" data-table=\"" + result[i].Table + "\" data-color=\"" + result[i].Color + "\"  data-excel=\"" + result[i].Excel + "\" ><i class=\"fa fa-desktop\"></i></a></td>");
+                    tr.append("<td>" + result[i].Name + "</td>");
+                    tr.append("</tr>");
+                    LstForm.append(tr);
+                }
+                LstForm.append("</table>");
+                $("#Form").html(LstForm);
+            }
+        });
+    });
+</script>
+
+
+<div class="row mt-2">
+    <div class="col-2" id="accordionExample">
+        <div class="card bg-light mb-3" style="max-width: 18rem;">
+            <div class="card-header">Form</div>
+            <div class="card-body">
+                <div class="card-body pt-0 pl-0 pr-0" id="Form"></div>
+            </div>
+        </div>
+    </div>
+    <div id="jsonData" class="table-responsive col-10 p-1"></div>
+</div>
+<div class="modal" id="UpdateFormField" tabindex="-1" aria-labelledby="UpdateFormFieldLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="UpdateFormFieldLabel">Aggiorna Campi</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <input type="text" id="recipient-ID" hidden="yes">
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-row">
+                        <div class="form-group col-4">
+                            <label for="recipient-name" class="col-form-label">Nome:</label>
+                        </div>
+                        <div class="form-group col-8">
+                            <input type="text" class="form-control" id="recipient-Nome">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-4">
+                            <label for="recipient-Descrizione" class="col-form-label">Descrizione:</label>
+                        </div>
+                        <div class="form-group col-8">
+                            <input type="text" class="form-control" id="recipient-Descrizione">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-4">
+                            <label for="recipient-storep" class="col-form-label">Store Procedure:</label>
+                        </div>
+                        <div class="form-group col-8">
+                            <input type="text" class="form-control" id="recipient-storep">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-4">
+                            <label for="recipient-controller" class="col-form-label">Controller:</label>
+                        </div>
+                        <div class="form-group col-8">
+                            <input type="text" class="form-control" id="recipient-controller">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-4">
+                            <label for="recipient-view" class="col-form-label">View:</label>
+                        </div>
+                        <div class="form-group col-8">
+                            <input type="text" class="form-control" id="recipient-view">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-4">
+                            <label for="recipient-table" class="col-form-label">Tabella:</label>
+                        </div>
+                        <div class="form-group col-8">
+                            <input type="text" class="form-control" id="recipient-table">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-4">
+                            <label for="recipient-color" class="col-form-label">Colore:</label>
+                        </div>
+                        <div class="form-group col-8">
+                            <input type="text" class="form-control" id="recipient-color">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-4">
+                            <label for="recipient-name" class="col-form-label">Excel:</label>
+                        </div>
+                        <div class="form-group col-8 mb-3">
+                            <div class="input-group mb-3">
+                                <div class="input-group-text">
+                                    <input type="checkbox" id="recipient-excel">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" name="option" class="btn btn-primary" onclick="UpdateForm()">Salva</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $('#UpdateFormField').on('show.bs.modal', function (event) {
+        var button = $(event.relatedTarget)
+        var ID = new String(button.data('id'))
+        var Nome = new String(button.data('nome'))
+        var Descrizione = new String(button.data('descrizione'))
+        var StoreP = new String(button.data('storep'))
+        var Controller = new String(button.data('controller'))
+        var View = new String(button.data('view'))
+        var Table = new String(button.data('table'))
+        var Color = new String(button.data('color'))
+        var Check = button.data('excel')
+
+        var modal = $(this)
+
+        $('#recipient-ID').val(ID)
+        $('#recipient-Nome').val(Nome)
+        $('#recipient-Descrizione').val(Descrizione)
+        $('#recipient-storep').val(StoreP)
+        $('#recipient-controller').val(Controller)
+        $('#recipient-view').val(View)
+        $('#recipient-table').val(Table)
+        $('#recipient-color').val(Color)
+        $('#recipient-excel').prop('checked', Check)
+    });
+</script>

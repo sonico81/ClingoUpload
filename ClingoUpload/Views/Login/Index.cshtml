@@ -1,0 +1,96 @@
+﻿@model ClingoUpload.Models.User
+@{
+    Layout = null;
+    if (Session["cus_ID"] != null)
+    {
+        Response.Redirect("~/Home");
+    }
+}
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Login</title>
+    <link href="~/Content/Site.css" rel="stylesheet" type="text/css" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/Content/font-awesome.css" rel="stylesheet" type="text/css" />
+    <link href="~/Content/toastr.css" rel="stylesheet" type="text/css" />
+    <link href="~/Scripts/dropzone/dropzone.css" rel="stylesheet" type="text/css" />
+    <script src="~/Scripts/dropzone/dropzone.js"></script>
+    <script src="~/Scripts/modernizr-2.8.3.js"></script>
+    <script src="~/Scripts/jquery-3.6.0.min.js"></script>
+    <script src="~/Scripts/PersonalScript.js"></script>
+    <script src="~/Scripts/toastr.js"></script>
+    <style>
+        #login-div {
+            position: absolute;
+            left: 40%;
+            top: 40%;
+            border: 1px solid #ccc;
+            padding: 10px 10px;
+        }
+        #Login-Logo {
+            position: absolute;
+            left: 41%;
+            top: 33%;
+            font-family: Arial;
+            font-weight: bold;
+            font-size: 26px;
+            padding: 10px 10px;
+        }
+        .field-validation-error {
+            color:red;
+        }
+    </style>
+</head>
+<body>
+    <div id="Login-Logo">
+        <table>
+            <tr>
+                <td>Clingo Upload Web</td>
+            </tr>
+        </table>
+    </div>
+    <div id="login-div">
+        @using (Html.BeginForm("Autorizzato", "Login", FormMethod.Post))
+        {
+            <table>
+                <tr>
+                    <td>@Html.LabelFor(Model => Model.cus_Username)</td>
+                    <td>@Html.EditorFor(Model => Model.cus_Username, new { htmlAttributes = new { @class = "form-control", @placeholder = "username" } })</td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>@Html.ValidationMessageFor(Model => Model.cus_Username)</td>
+                </tr>
+                <tr>
+                    <td>@Html.LabelFor(Model => Model.cus_Password)</td>
+                    <td>@Html.EditorFor(Model => Model.cus_Password, new { htmlAttributes = new { @class = "form-control", @placeholder = "password" } })</td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>@Html.ValidationMessageFor(Model => Model.cus_Password)</td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <label class="field-validation-error">@Html.DisplayFor(Model => Model.LoginErrorMessage)</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <input type="submit" name="name" value="Login" />
+                        <input type="reset" name="name" value="Reset" />
+                    </td>
+                </tr>
+            </table>
+        }
+    </div>
+    <script src="~/Scripts/jquery-3.6.0.min.js"></script>
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,83 @@
+﻿.HomeMenu {
+    height: 200px;
+    width: 200px;
+    font-size: 20px !important;
+    padding-top: 80px !important;
+}
+
+.upload {
+    border: 2px dashed !important;
+    height: 130px;
+    width: 100%;
+    font-size: 14px;
+    background-color: #ffffff !important;
+}
+
+    .upload.dragover {
+        border: 4px dashed !important;
+        font-style: italic;
+        font-weight: bold;
+        font-size: 14px;
+        background-color: rgba(0,0,255,.1) !important;
+    }
+
+.MTRUploadBorder {
+    border-color: #ffc107 !important;
+}
+
+    .MTRUploadBorder.dragover {
+        border-color: #ffc107 !important;
+    }
+
+.TesiUploadBorder {
+    color: black !important;
+    border-color: #28a745 !important;
+}
+
+    .TesiUploadBorder.dragover {
+        color: black !important;
+        border-color: #28a745 !important;
+    }
+
+.InventarioUploadBorder {
+    color: black !important;
+    border-color: #17a2b8 !important;
+}
+
+    .InventarioUploadBorder.dragover {
+        color: black !important;
+        border-color: #17a2b8 !important;
+    }
+
+.Label {
+    padding-left: 10px;
+    padding-top: 10px;
+    vertical-align: middle;
+    font-style: italic;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.Value {
+    padding-top: 10px;
+    vertical-align: middle;
+    font-style: italic;
+    font-size: 14px;
+}
+
+.table td {
+    padding: .50rem !important;
+}
+
+i {
+    cursor: pointer;
+}
+
+tr.CheckError {
+    background-color: #ffcccb;
+}
+
+.TableUserLevel {
+    margin: auto;
+    width: 50% !important;
+}

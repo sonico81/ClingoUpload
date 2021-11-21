@@ -1,0 +1,122 @@
+﻿@model ClingoUpload.RouteConfig
+
+@{
+    Layout = "~/Views/Shared/_LayoutSetting.cshtml";
+    ViewBag.Title = "Setting Utenti";
+    if (Session["ID"] == null)
+    {
+        Response.Redirect("~/LoginPrivate/Index");
+    }
+}
+
+
+<script>
+    $(function () {
+        $.getJSON({
+            url: "@Url.Action("TableLista", "Private")",
+            success: function (result, status, xhr) {
+                //Upload
+                var LstUpload = $("<table class=\"table table-hover\">");
+                var tr;
+                for (var i = 0; i < result.length; i++) {
+                    tr = $("<tr>");
+                    tr.append("<td><i class=\"fa fa-table\" onclick=\"ViewFieldsTable('" + result[i].TableName + "')\"></i></td>");
+                    tr.append("<td>" + result[i].TableName + "</td>");
+                    tr.append("</tr>");
+                    LstUpload.append(tr);
+                }
+                LstUpload.append("</table>");
+                $("#Database").html(LstUpload);
+            }
+        });
+    });
+</script>
+
+<div class="row mt-2">
+    <div class="col-2" id="accordionExample">
+        <div class="card bg-light mb-3" style="max-width: 18rem;">
+            <div class="card-header">Database</div>
+            <div class="card-body">
+                <div class="card-body pt-0 pl-0 pr-0" id="Database"></div>
+            </div>
+        </div>
+    </div>
+    <div id="jsonData"></div>
+</div>
+
+<div class="modal" id="UpdateDatabaseField" tabindex="-1" aria-labelledby="UpdateDatabaseFieldLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="UpdateDatabaseFieldLabel">Aggiorna Campi</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <input type="text" id="recipient-ID" hidden="yes">
+                <input type="text" id="recipient-Table" hidden="yes">
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-row">
+                        <div class="form-group col-4">
+                            <label for="recipient-name" class="col-form-label">Indice:</label>
+                        </div>
+                        <div class="form-group col-8">
+                            <input type="text" class="form-control" id="recipient-Indice">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-4">
+                            <label for="recipient-name" class="col-form-label">Nome:</label>
+                        </div>
+                        <div class="form-group col-8">
+                            <input type="text" class="form-control" id="recipient-Nome">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-4">
+                            <label for="recipient-name" class="col-form-label">Descrizione:</label>
+                        </div>
+                        <div class="form-group col-8">
+                            <input type="text" class="form-control" id="recipient-Descrizione">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-4">
+                            <label for="recipient-name" class="col-form-label">Check:</label>
+                        </div>
+                        <div class="form-group col-8 mb-3">
+                            <div class="input-group mb-3">
+                                <div class="input-group-text">
+                                    <input type="checkbox" id="recipient-check">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" name="option" class="btn btn-primary" onclick="UpdateTableField()">Salva</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $('#UpdateDatabaseField').on('show.bs.modal', function (event) {
+        var button = $(event.relatedTarget)
+        var Table = new String(button.data('table'))
+        var ID = new String(button.data('id')) 
+        var Indice = new String(button.data('indice')) 
+        var Nome = new String(button.data('nome')) 
+        var Descrizione = new String(button.data('descrizione'))
+        var Check = button.data('check')
+        var modal = $(this)
+        
+        $('#recipient-ID').val(ID)
+        $('#recipient-Table').val(Table)
+        $('#recipient-Indice').val(Indice)
+        $('#recipient-Nome').val(Nome)
+        $('#recipient-Descrizione').val(Descrizione)
+        $('#recipient-check').prop('checked', Check)
+    });
+</script>

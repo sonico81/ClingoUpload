@@ -1,0 +1,51 @@
+﻿@model ClingoUpload.RouteConfig
+@{
+    ViewBag.Title = "Setting Livelli";
+    Layout = "~/Views/Shared/_LayoutSetting.cshtml";
+    if (Session["ID"] == null)
+    {
+        Response.Redirect("~/Login/Index");
+    }
+}
+
+<script>
+    $(function () {
+        $.getJSON({
+            url: "@Url.Action("LevelLista", "Private")",
+            success: function (result, status, xhr) {
+                //Upload
+                var Levels = $("<table class=\"table table-hover\"><tr><th class=\"col-1\">Livello</th><th class=\"col-1\">MTR</th><th class=\"col-1\">TESI</th><th class=\"col-1\">Inventario</th><th class=\"col-1\">Collaudo</th><th class=\"col-1\">Fuori Uso</th><th class=\"col-1\"></th></tr>");
+                var tr;
+                for (var i = 0; i < result.length; i++) {
+                    tr = $("<tr>");
+                    tr.append("<td>" + result[i].UserLevel + "</td>");
+                    tr.append("<td><input type=\"checkbox\" id=\"MTR_" + result[i].ID + "\"  " + fn_Checked(result[i].MTR) + " \"></td>");
+                    tr.append("<td><input type=\"checkbox\" id=\"TESI_" + result[i].ID + "\"  " + fn_Checked(result[i].TESI) + " \"></td>");
+                    tr.append("<td><input type=\"checkbox\" id=\"Inventario_" + result[i].ID + "\"  " + fn_Checked(result[i].Inventario) + " \"></td>");
+                    tr.append("<td><input type=\"checkbox\" id=\"Collaudo_" + result[i].ID + "\"  " + fn_Checked(result[i].Collaudo) + " \"></td>");
+                    tr.append("<td><input type=\"checkbox\" id=\"FuoriUso_" + result[i].ID + "\"  " + fn_Checked(result[i].FuoriUso) + " \"></td>");
+                    tr.append("<td><i class=\"fa fa-chevron-right\" onclick=\"UpdateLevel('" + result[i].ID + "')\"></i></td>");
+                    tr.append("</tr>");
+                    Levels.append(tr);
+                }
+                Levels.append("</table>");
+                $("#jsonData").html(Levels);
+            }
+        });
+    });
+
+    function fn_Checked(Frm) {
+        if (Frm == true) {
+            return "checked";
+        }
+        else {
+            return "";
+        }
+    };
+</script>
+
+<div class="row">
+
+    <div id="jsonData" class="table-responsive col-10 p-1 TableUserLevel"></div>
+
+</div>

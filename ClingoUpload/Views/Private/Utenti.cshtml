@@ -1,0 +1,40 @@
+﻿@model ClingoUpload.RouteConfig
+@{
+    ViewBag.Title = "Setting Utenti";
+    Layout = "~/Views/Shared/_LayoutSetting.cshtml";
+    if (Session["ID"] == null)
+    {
+        Response.Redirect("~/Login/Index");
+    }
+}
+
+<script>
+    $(function () {
+        $('#Utenti').jstree({
+            "conditionalselect": function (node, event) {
+                return false;
+            },
+            "plugins": ["conditionalselect"],
+            'core': {
+                'data': {
+                    'url': "@Url.Action("UserLista", "Private")",
+                    'dataType': 'json'
+                }
+            }
+        });
+    });
+
+</script>
+
+
+<div class="row mt-2">
+    <div class="col-2" id="accordionExample">
+        <div class="card bg-light mb-3" style="max-width: 18rem;">
+            <div class="card-header">Utenti</div>
+            <div class="card-body">
+                <div class="card-body pt-0 pl-0 pr-0" id="Utenti"></div>
+            </div>
+        </div>
+    </div>
+    <div id="jsonData" class="table-responsive col-10 p-1"></div>
+</div>
