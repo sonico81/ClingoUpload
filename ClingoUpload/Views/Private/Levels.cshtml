@@ -11,41 +11,87 @@
 <script>
     $(function () {
         $.getJSON({
-            url: "@Url.Action("LevelLista", "Private")",
+            url: "@Url.Action("Levels", "Private")",
             success: function (result, status, xhr) {
                 //Upload
-                var Levels = $("<table class=\"table table-hover\"><tr><th class=\"col-1\">Livello</th><th class=\"col-1\">MTR</th><th class=\"col-1\">TESI</th><th class=\"col-1\">Inventario</th><th class=\"col-1\">Collaudo</th><th class=\"col-1\">Fuori Uso</th><th class=\"col-1\"></th></tr>");
+                var LstUpload = $("<table class=\"table table-hover\">");
                 var tr;
                 for (var i = 0; i < result.length; i++) {
                     tr = $("<tr>");
+                    tr.append("<td><i class=\"fa fa-table\" onclick=\"ViewFieldLevel('" + result[i].ID + "')\"></i></td>");
                     tr.append("<td>" + result[i].UserLevel + "</td>");
-                    tr.append("<td><input type=\"checkbox\" id=\"MTR_" + result[i].ID + "\"  " + fn_Checked(result[i].MTR) + " \"></td>");
-                    tr.append("<td><input type=\"checkbox\" id=\"TESI_" + result[i].ID + "\"  " + fn_Checked(result[i].TESI) + " \"></td>");
-                    tr.append("<td><input type=\"checkbox\" id=\"Inventario_" + result[i].ID + "\"  " + fn_Checked(result[i].Inventario) + " \"></td>");
-                    tr.append("<td><input type=\"checkbox\" id=\"Collaudo_" + result[i].ID + "\"  " + fn_Checked(result[i].Collaudo) + " \"></td>");
-                    tr.append("<td><input type=\"checkbox\" id=\"FuoriUso_" + result[i].ID + "\"  " + fn_Checked(result[i].FuoriUso) + " \"></td>");
-                    tr.append("<td><i class=\"fa fa-chevron-right\" onclick=\"UpdateLevel('" + result[i].ID + "')\"></i></td>");
                     tr.append("</tr>");
-                    Levels.append(tr);
+                    LstUpload.append(tr);
                 }
-                Levels.append("</table>");
-                $("#jsonData").html(Levels);
+                LstUpload.append("</table>");
+                $("#Level").html(LstUpload);
             }
         });
     });
-
-    function fn_Checked(Frm) {
-        if (Frm == true) {
-            return "checked";
-        }
-        else {
-            return "";
-        }
-    };
 </script>
 
-<div class="row">
-
-    <div id="jsonData" class="table-responsive col-10 p-1 TableUserLevel"></div>
-
+<div class="row mt-2">
+    <div class="col-2" id="accordionExample">
+        <div class="card bg-light mb-3" style="max-width: 18rem;">
+            <div class="card-header">Livelli</div>
+            <div class="card-body">
+                <div class="card-body pt-0 pl-0 pr-0" id="Level"></div>
+            </div>
+        </div>
+    </div>
+    <div id="jsonData"></div>
 </div>
+
+<div class="modal" id="UpdateDatabaseField" tabindex="-1" aria-labelledby="UpdateDatabaseFieldLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="UpdateDatabaseFieldLabel">Aggiorna Campi</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <input type="text" id="recipient-ID" hidden="yes">
+                <input type="text" id="recipient-Table" hidden="yes">
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-row">
+                        <div class="form-group col-4">
+                            <label for="recipient-name" class="col-form-label">Livello:</label>
+                        </div>
+                        <div class="form-group col-8">
+                            <input type="text" class="form-control" id="recipient-UserLevel">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-4">
+                            <label for="recipient-name" class="col-form-label">Form:</label>
+                        </div>
+                        <div class="form-group col-8">
+                            <input type="text" class="form-control" id="recipient-FormActive">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" name="option" class="btn btn-primary" onclick="UpdateTableField()">Salva</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).on('show.bs.modal', '#UpdateDatabaseField', function (event) {
+
+        var button = $(event.relatedTarget);
+
+        var id = button.data('id');
+        var userLevel = button.data('userlevel');
+        var formActive = button.data('formactive');
+
+        var modal = $(this);
+
+        modal.find('#recipient-ID').val(id);
+        modal.find('#recipient-UserLevel').val(userLevel);
+        modal.find('#recipient-FormActive').val(formActive);
+    });
+</script>

@@ -27,6 +27,15 @@
 </div>
 <button type="button" id="singleFile" class="btn btn-warning btn-lg mt-2" onclick="MTRProcess()" disabled><i class="fa fa-file-o" aria-hidden="true"></i> Processa</button>
 <button type="button" id="allFiles" class="btn btn-warning btn-lg mt-2" onclick="MTRProcessAll()" disabled><i class="fa fa-files-o" aria-hidden="true"></i> Processa Tutti</button>
+    <select id="TypeOfControl">
+        <option value=""></option>
+        <option value="M">Manutenzione P.</option>
+        <option value="V">Verifica di S.</option>
+        <option value="E">Manutenzione Verifica</option>
+        <option value="Q">Controllo di qualità</option>
+        <option value="F">Fisica Sanitaria</option>
+        <option value="C">Collaudo</option>
+    </select>
 <label class="d-inline-block Label">File:</label> <label id="FileNameValue" class="Value"></label>
 <label class="d-inline-block Label">Cartella:</label> <label id="CartellaValue" class="Value"></label>
 <div class="row mt-2">

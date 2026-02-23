@@ -39,6 +39,7 @@ namespace ClingoUpload.Controllers
                 Models.DBAction.HostProcessor.InsertLog(DateTime.Now, UserFolder, Models.Tools.GetIPAddress(), "CREATE", null, "Creazione Cartelle Excel: " + Destination);
             }
 
+            ViewBag.Destination = Destination;
             return View("~/Views/" + Destination + "/Index.cshtml");
         }
 

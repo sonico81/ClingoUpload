@@ -43,11 +43,7 @@ namespace ClingoUpload.Models
         {
             public int ID { get; set; }
             public string UserLevel { get; set; }
-            public bool MTR { get; set; }
-            public bool TESI { get; set; }
-            public bool Inventario { get; set; }
-            public bool Collaudo { get; set; }
-            public bool FuoriUso { get; set; }
+            public string FormActive { get; set; }
 
         }
 
@@ -96,10 +92,10 @@ namespace ClingoUpload.Models
             }
         }
 
-        /* ELENCO LIVELLI E E ABILITAZIONI PER FORM*/
+        /* ELENCO LIVELLI E E ABILITAZIONI PER FORM */
         public static List<LevelForm> QueryLevelForm()
         {
-            string sql = @"EXEC	[dbo].[sp_LevelForm]";
+            string sql = @"SELECT [ID], [UserLevel], [FormActive] FROM CUSUserForm ";
 
             using (IDbConnection cnn = new SqlConnection(ConfigurationManager.ConnectionStrings["ClingoUW"].ConnectionString))
             {

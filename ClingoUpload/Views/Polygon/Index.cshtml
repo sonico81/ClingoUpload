@@ -1,0 +1,143 @@
+﻿@model ClingoUpload.RouteConfig
+@{
+    ViewBag.Title = "POLYGON File";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    if (Session["cus_ID"] == null)
+    {
+        Response.Redirect("~/Login/Index");
+    }
+}
+
+<script>
+    $(document).ready(
+        Load('POLYGON')
+    );
+</script>
+
+<div id="divUploadPolygon" class="btn btn-success d-inline-block pt-4 upload PolygonUploadBorder">Drop files</div>
+<button type="button" id="singleFile" class="btn btn-success btn-lg mt-2" onclick="Process('POLYGON')" disabled><i class="fa fa-file-o" aria-hidden="true"></i> Processa</button>
+<button type="button" id="DownloadTemplate" class="btn btn-outline-success btn-lg mt-2" onclick="DownloadTemplate('TemplateTesi.xls')"><i class="fa fa-cloud-download" aria-hidden="true"></i> Download Template</button>
+<label class="d-inline-block Label">File:</label> <label id="FileNameValue" class="Value"></label>
+<label class="d-inline-block Label">Cartella:</label> <label id="CartellaValue" class="Value"></label>
+<div class="row mt-2">
+    <div class="accordion col-2" id="accordionExample">
+        <div class="card">
+            <div class="card-header p-0" id="headingUpload">
+                <h2 class="mb-0">
+                    <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">Da Processare <span class="badge badge-success" id="spanUpload"></span></button>
+                </h2>
+            </div>
+            <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordionExample">
+                <div class="card-body pt-0 pl-0 pr-0" id="Upload"></div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header p-0" id="headingErrore">
+                <h2 class="mb-0">
+                    <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">Log <span class="badge badge-success" id="spanErrore"></span></button>
+                </h2>
+            </div>
+            <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionExample">
+                <div class="card-body pt-0 pl-0 pr-0" id="Errore"></div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header p-0" id="headingProcessati">
+                <h2 class="mb-0">
+                    <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">Processati <span class="badge badge-success" id="spanProcessati"></span></button>
+                </h2>
+            </div>
+            <div id="collapseThree" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                <div class="card-body pt-0 pl-0 pr-0" id="Processati"></div>
+            </div>
+        </div>
+    </div>
+    <div id="jsonData" class="table-responsive col-10 p-1">
+
+    </div>
+</div>
+
+
+<script>
+    (function () {
+        var dzone = document.getElementById('divUploadPolygon');
+        var acceptedFiles = '.xls,.xlsx';     // estensione dei file excel
+        var validSize = 1048576;    // dimensione massima del file 1Mb, si potrebbe anche ridurre
+
+
+        var upload = function (files) {
+            var formData = new FormData(),
+                xhr = new XMLHttpRequest,
+                i;
+
+            var esitoOK = 0;
+            var esitoNO = 0;
+            for (i = 0; i < files.length; i++) {
+                var checkType = false;
+                var checkSize = false;
+
+                //verifico la tipolofia del file .xls
+                acceptedFiles = acceptedFiles.toString().split(",");
+                for (_i = 0, _len = acceptedFiles.length; _i < _len; _i++) {
+                    validType = acceptedFiles[_i];
+                    if (files[i].name.toLowerCase().indexOf(validType.toLowerCase(), files[i].name.length - validType.length) !== -1) {
+                        checkType = true;
+                    }
+                }
+                //verifico le dimensioni
+                if (files[i].size < validSize) {
+                    checkSize = true;
+                }
+
+                if (checkType && checkSize) {
+                    formData.append(files[i].name, files[i]);
+                    esitoOK = esitoOK + 1;
+                }
+                else {
+                    esitoNO = esitoNO + 1;
+                }
+            }
+
+            xhr.onload = function () {
+                if (esitoNO > 0) {
+                    toastr["error"](esitoNO + "  file[s] non sono stati caricati", "Errore upload[s]");
+                }
+/*                    if (esitoOK > 0) {
+                        toastr["success"]( esitoOK + "  file[s] sono stati caricati", "Caricati file[s]");
+                    }
+*/          }
+
+            xhr.open('post', '@Url.Action("Upload", "Excel", new { Destination = "Polygon"})');
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    var response = JSON.parse(xhr.responseText);
+                    if (response.Success > 0) {
+                        toastr["success"](response.Success + "  file[s] sono stati caricati", "Caricati file[s]");
+                        POLYGONLoad();
+                        console.log(response.Success);
+                    }
+                }
+            }
+
+            xhr.send(formData);
+
+        }
+
+        dzone.ondrop = function (e) {
+            e.preventDefault();
+            this.className = 'btn btn-success d-inline-block pt-4 upload PolygonUploadBorder';
+            upload(e.dataTransfer.files);
+        }
+
+        dzone.ondragover = function () {
+            this.className = 'btn btn-success d-inline-block pt-4 upload PolygonUploadBorder dragover';
+            return false;
+        }
+
+        dzone.ondragleave = function () {
+            this.className = 'btn btn-success d-inline-block pt-4 upload PolygonUploadBorder';
+            return false;
+        }
+
+    }());
+</script>

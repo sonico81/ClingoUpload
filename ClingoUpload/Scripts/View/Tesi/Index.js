@@ -2,6 +2,7 @@
 
     var checkFile = false;
     var checkCustomer = false;
+    var checkTypeOControl = false;
     $('#singleFile').prop('disabled', true);
     $('#allFiles').prop('disabled', true);
 
@@ -19,6 +20,13 @@
         checkCustomer = false;
     }
 
+    if ($('#TypeOfControl').val() != '' && $('#TypeOfControl').val() != null) {
+        checkTypeOControl = true;
+    }
+    else {
+        checkTypeOControl = false;
+    }
+
     if ($('#CartellaValue').text() != 'Processati') {
         if (checkCustomer && parseInt($('#spanUpload').text()) > 0) {
             $('#allFiles').prop('disabled', false);
@@ -27,7 +35,7 @@
             $('#allFiles').prop('disabled', true);
         }
 
-        if (checkFile && checkCustomer) {
+        if (checkFile && checkCustomer && checkTypeOControl) {
             $('#singleFile').prop('disabled', false);
         }
         else {
@@ -36,9 +44,8 @@
     }
 }
 
-function UrlServer()
-{
-    return "/ClingoUploadWeb";
+function UrlServer() {
+    return "";
 }
 // ******************************************
 // Funzioni relative ai file Excel
@@ -251,45 +258,9 @@ function MTRProcess() {
     var cartella = $('#CartellaValue').text();
     var data = { "customer": customer, "fileName": filename, "folder": cartella };
     xhr = new XMLHttpRequest,
-    
-    $.ajax({
-        url: UrlServer() + "/MTR/MTRProcess",
-        type: "POST",
-        contentType: "application/json",
-        data: JSON.stringify(data),
-        success: function (data) {
-            console.log("==== SUCCESS ====");
-            
-            var response = JSON.parse(data);
-            
-            if (response.Success > 0) {
-                toastr["success"](" Il File è stato processato", "File Processato");
-            }
-            if (response.Warning > 0) {
-                toastr["warning"](" Inventario non presente o verifca già inserita", "File non Processato");
-            }
-            if (response.Error > 0) {
-                toastr["error"](" Il file non è stato caricato", "Errore");
-            }
-        },
-        error: function (xhr) {
-            console.log("==== ERROR ====");
-            console.log(xhr);
-        }
-    });
 
-    MTRLoad();
-    
-};
-
-function MTRProcessAll() {
-    var customer = $("input[name='options']:checked").val();
-    var data = { "customer": customer };
-    xhr = new XMLHttpRequest,
-        $("div.spanner").addClass("show");
-        $("div.overlay").addClass("show");
         $.ajax({
-            url: UrlServer() + "/MTR/MTRProcessAll",
+            url: UrlServer() + "/MTR/MTRProcess",
             type: "POST",
             contentType: "application/json",
             data: JSON.stringify(data),
@@ -299,25 +270,61 @@ function MTRProcessAll() {
                 var response = JSON.parse(data);
 
                 if (response.Success > 0) {
-                    toastr["success"](response.Success + "  file[s] sono stati processati", "File[s] Processati");
+                    toastr["success"](" Il File è stato processato", "File Processato");
                 }
                 if (response.Warning > 0) {
-                    toastr["warning"](response.Warning + "  Inventari non presenti o verifca già inserita", "File[s] Non Processati");
+                    toastr["warning"](" Inventario non presente o verifca già inserita", "File non Processato");
                 }
                 if (response.Error > 0) {
-                    toastr["error"](response.Error + "  file[s] non sono stati caricati", "Errore di Processo");
+                    toastr["error"](" Il file non è stato caricato", "Errore");
                 }
-
-                MTRLoad();
             },
-            complete: function () {
-                $("div.spanner").attr("class", "spanner");
-                $("div.overlay").attr("class", "overlay");
-            },
-            error: function (xhr, textStatus, errorThrown) {
-                alert(errorThrown);
+            error: function (xhr) {
+                console.log("==== ERROR ====");
+                console.log(xhr);
             }
         });
+
+    MTRLoad();
+
+};
+
+function MTRProcessAll() {
+    var customer = $("input[name='options']:checked").val();
+    var data = { "customer": customer };
+    xhr = new XMLHttpRequest,
+        $("div.spanner").addClass("show");
+    $("div.overlay").addClass("show");
+    $.ajax({
+        url: UrlServer() + "/MTR/MTRProcessAll",
+        type: "POST",
+        contentType: "application/json",
+        data: JSON.stringify(data),
+        success: function (data) {
+            console.log("==== SUCCESS ====");
+
+            var response = JSON.parse(data);
+
+            if (response.Success > 0) {
+                toastr["success"](response.Success + "  file[s] sono stati processati", "File[s] Processati");
+            }
+            if (response.Warning > 0) {
+                toastr["warning"](response.Warning + "  Inventari non presenti o verifca già inserita", "File[s] Non Processati");
+            }
+            if (response.Error > 0) {
+                toastr["error"](response.Error + "  file[s] non sono stati caricati", "Errore di Processo");
+            }
+
+            MTRLoad();
+        },
+        complete: function () {
+            $("div.spanner").attr("class", "spanner");
+            $("div.overlay").attr("class", "overlay");
+        },
+        error: function (xhr, textStatus, errorThrown) {
+            alert(errorThrown);
+        }
+    });
 
     MTRLoad();
 
@@ -326,45 +333,46 @@ function MTRProcessAll() {
 function Rename() {
     var OldFile = $('#recipient-name-old').val();
     var NewFile = $('#recipient-name-new').val();
-    
+
     $('#RenameModal').modal('hide');
 
     var data = { "OldFile": OldFile, "NewFile": NewFile };
     xhr = new XMLHttpRequest,
-    $.ajax({
-        url: UrlServer() + "/MTR/MTRRename",
-        type: "POST",
-        contentType: "application/json",
-        data: JSON.stringify(data),
-        success: function (data) {
-            var response = JSON.parse(data);
+        $.ajax({
+            url: UrlServer() + "/MTR/MTRRename",
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(data),
+            success: function (data) {
+                var response = JSON.parse(data);
 
-            if (response.Success > 0) {
-                toastr["success"](" Il File è stato rinominato", "File Rinominato");
+                if (response.Success > 0) {
+                    toastr["success"](" Il File è stato rinominato", "File Rinominato");
+                }
+                if (response.Error > 0) {
+                    toastr["error"](" Il file non è stato rinominato", "Errore");
+                }
+            },
+            error: function (xhr) {
+                console.log("==== ERROR ====");
+                console.log(xhr);
             }
-            if (response.Error > 0) {
-                toastr["error"](" Il file non è stato rinominato", "Errore");
-            }
-        },
-        error: function (xhr) {
-            console.log("==== ERROR ====");
-            console.log(xhr);
-        }
-    });
+        });
 
     $('.modal-backdrop').remove();
     MTRLoad();
 }
 
+
 // **********************************************************
-// Funzioni relative ai controlli Excel fatti da Tesi
+// Funzioni relative ai controlli Excel fatti da Polygon
 // **********************************************************
 
-function TESIVisualizza(filename, cartella) {
+function POLYGONVisualizza(filename, cartella) {
     $.getJSON({
-        url: UrlServer() + "/Excel/Visualizza/?Destination=TESI&filename=" + filename + "&location=" + cartella,
+        url: UrlServer() + "/Excel/Visualizza/?Destination=POLYGON&filename=" + filename + "&location=" + cartella,
         success: function (result, status, xhr) {
-            var table = $("<table class=\"table table-hover table-bordered table-sm\"><tr><th>Inventario</th><th>Classe</th><th>Matricola</th></tr>");
+            var table = $("<table class=\"table table-hover table-bordered table-sm\"><tr><th>Inventario</th><th>Classe</th><th>Produttore</th><th>Modello</th><th>Matricola</th><th>Data</th><th>Stato</th></tr>");
             var tr;
             for (var i = 1; i < result.Misura.length; i++) {
                 if (result.Misura[i].Status == 1) {
@@ -374,8 +382,50 @@ function TESIVisualizza(filename, cartella) {
                     tr = $("<tr>");
                 }
                 tr.append("<td>" + result.Misura[i].Inventario + "</td>");
-                tr.append("<td>" + result.Misura[i]["Cod. Tipo"] + "</td>");
+                tr.append("<td>" + result.Misura[i].Classe + "</td>");
+                tr.append("<td>" + result.Misura[i].Produttore + "</td>");
+                tr.append("<td>" + result.Misura[i].Modello + "</td>");
                 tr.append("<td>" + result.Misura[i].Matricola + "</td>");
+                tr.append("<td>" + result.Misura[i].Data + "</td>");
+                tr.append("<td>" + result.Misura[i].Stato + "</td>");
+                tr.append("</tr>");
+                table.append(tr);
+            }
+            table.append("</table>");
+            $("#jsonData").html(table);
+            $('#FileNameValue').text(filename);
+            $('#CartellaValue').text(cartella);
+            EnableBtn()
+        }
+    });
+};
+
+
+
+// **********************************************************
+// Funzioni relative ai controlli Excel fatti da Tesi
+// **********************************************************
+
+function TESIVisualizza(filename, cartella) {
+    $.getJSON({
+        url: UrlServer() + "/Excel/Visualizza/?Destination=TESI&filename=" + filename + "&location=" + cartella,
+        success: function (result, status, xhr) {
+            var table = $("<table class=\"table table-hover table-bordered table-sm\"><tr><th>Inventario</th><th>Classe</th><th>Produttore</th><th>Modello</th><th>Matricola</th><th>Data</th><th>Stato</th></tr>");
+            var tr;
+            for (var i = 1; i < result.Misura.length; i++) {
+                if (result.Misura[i].Status == 1) {
+                    tr = $("<tr class= \"CheckError\">");
+                }
+                else {
+                    tr = $("<tr>");
+                }
+                tr.append("<td>" + result.Misura[i].Inventario + "</td>");
+                tr.append("<td>" + result.Misura[i].Classe + "</td>");
+                tr.append("<td>" + result.Misura[i].Produttore + "</td>");
+                tr.append("<td>" + result.Misura[i].Modello + "</td>");
+                tr.append("<td>" + result.Misura[i].Matricola + "</td>");
+                tr.append("<td>" + result.Misura[i].Data + "</td>");
+                tr.append("<td>" + result.Misura[i].Stato + "</td>");
                 tr.append("</tr>");
                 table.append(tr);
             }
@@ -466,7 +516,7 @@ function UpdateTableField() {
 
     var data = { "ID": ID, "Indice": Indice, "Name": Nome, "Description": Descrizione, "Check": Check };
     var Information = { "Table": Table, "Data": data };
-    
+
 
     xhr = new XMLHttpRequest,
         $.ajax({
@@ -491,7 +541,7 @@ function UpdateTableField() {
             }
         });
     $('.modal-backdrop').remove();
-    
+
 }
 
 function UpdateLevel(ID) {
@@ -587,4 +637,54 @@ function UpdateForm(ID) {
         });
     $('.modal-backdrop').remove();
     location.reload();
+}
+
+// Inizializza il comportamento dei radio "Customers" (chiamare da DOMContentLoaded / $(document).ready)
+function initCustomerRadios() {
+    var customers = document.getElementById('Customers');
+    if (!customers) return;
+
+    // Abilita il pulsante Process quando viene selezionato un cliente
+    customers.addEventListener('change', function (e) {
+        if (e.target && e.target.name === 'customer') {
+            document.getElementById('singleFile').disabled = false;
+
+            // Aggiorna attributi di stato per le label (aria-checked / aria-pressed)
+            var inputs = customers.querySelectorAll('input[name="customer"]');
+            inputs.forEach(function (inp) {
+                var lbl = customers.querySelector('label[for="' + inp.id + '"]');
+                if (!lbl) return;
+                if (inp.checked) {
+                    lbl.classList.add('active');
+                    lbl.setAttribute('aria-checked', 'true');
+                    lbl.setAttribute('aria-pressed', 'true');
+                } else {
+                    lbl.classList.remove('active');
+                    lbl.setAttribute('aria-checked', 'false');
+                    lbl.setAttribute('aria-pressed', 'false');
+                }
+            });
+        }
+    });
+
+    // Supporto per selezione via click sulle label (non sempre necessario, ma coerente)
+    customers.addEventListener('click', function (e) {
+        var lbl = e.target.closest('label');
+        if (!lbl) return;
+        var forId = lbl.getAttribute('for');
+        if (!forId) return;
+        var inp = document.getElementById(forId);
+        if (!inp) return;
+        inp.checked = true;
+        // triggera change manuale per aggiornare stato
+        var ev = new Event('change', { bubbles: true });
+        inp.dispatchEvent(ev);
+    });
+}
+
+// Assicurati di chiamarla quando il DOM è pronto
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCustomerRadios);
+} else {
+    initCustomerRadios();
 }

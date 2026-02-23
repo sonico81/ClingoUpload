@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -7,7 +8,7 @@ using System.Web.Mvc;
 namespace ClingoUpload.Controllers
 {
     public class PrivateController : Controller
-    {
+    {           
         // GET: Private
         public ActionResult Index()
         {
@@ -19,143 +20,220 @@ namespace ClingoUpload.Controllers
             return View("~/Views/Private/" + Page + ".cshtml");
         }
 
-        public string UserLista()
+        public JsonResult UserLista()
         {
-            var root = new Models.Directory.UserFolder()
+            try
             {
-                id = 0,
-                text = "Utenti",
-                state = new Models.Directory.State(true, false, false)
-            };
-
-            //Create a User folder 
-            DirectoryInfo Root = new DirectoryInfo(Server.MapPath("~/File/"));
-            DirectoryInfo[] Users = Root.GetDirectories();
-            var User = new List<Models.Directory.UserFolder>();
-
-            int t = 1;
-
-            for (int i = 0; i < Users.Count(); i++)
-            {
-                var node = Models.Directory.UserFolder.NewNode(t, Users[i].Name);
-                node.state = new Models.Directory.State(false, false, false);
-
-                int h = t;
-                t++;
-
-                DirectoryInfo ApplicationRoot = new DirectoryInfo(Server.MapPath("~/File/" + Users[i].Name));
-                DirectoryInfo[] Application = ApplicationRoot.GetDirectories();
-
-                for (int l = 0; l < Application.Count(); l++)
+                var root = new Models.Directory.UserFolder()
                 {
-                    var subnode = Models.Directory.UserFolder.NewNode(t, Application[l].Name);
-                    subnode.state = new Models.Directory.State(true, false, false);
+                    id = 0,
+                    text = "Utenti",
+                    state = new Models.Directory.State(true, false, false)
+                };
 
-                    int g = t;
+                var usersList = new List<Models.Directory.UserFolder>();
+
+                string rootPath = Server.MapPath("~/File/");
+                if (!Directory.Exists(rootPath))
+                {
+                    root.children = usersList;
+                    return Json(root, JsonRequestBehavior.AllowGet);
+                }
+
+                DirectoryInfo rootDir = new DirectoryInfo(rootPath);
+                DirectoryInfo[] users = rootDir.GetDirectories();
+
+                int t = 1;
+
+                for (int i = 0; i < users.Length; i++)
+                {
+                    var node = Models.Directory.UserFolder.NewNode(t, users[i].Name);
+                    node.state = new Models.Directory.State(false, false, false);
+
                     t++;
 
-                    DirectoryInfo FolderType = new DirectoryInfo(Server.MapPath("~/File/" + Users[i].Name + "/" + Application[l].Name));
-                    DirectoryInfo[] ApplicationFolder = FolderType.GetDirectories();
-
-                    for (int k = 0; k < ApplicationFolder.Count(); k++)
+                    string applicationRootPath = Path.Combine(rootPath, users[i].Name);
+                    if (!Directory.Exists(applicationRootPath))
                     {
-                        //subNode.children.Add(JsTree3Node.NewNode(Convert.ToString(k)));
-                        subnode.children.Add(Models.Directory.UserFolder.NewNode(t, ApplicationFolder[k].Name));
-                        t++;
+                        usersList.Add(node);
+                        continue;
                     }
-                    node.children.Add(subnode);
+
+                    DirectoryInfo applicationRoot = new DirectoryInfo(applicationRootPath);
+                    DirectoryInfo[] applications = applicationRoot.GetDirectories();
+
+                    for (int l = 0; l < applications.Length; l++)
+                    {
+                        var subnode = Models.Directory.UserFolder.NewNode(t, applications[l].Name);
+                        subnode.state = new Models.Directory.State(true, false, false);
+
+                        t++;
+
+                        string folderTypePath = Path.Combine(applicationRootPath, applications[l].Name);
+                        if (!Directory.Exists(folderTypePath))
+                        {
+                            node.children.Add(subnode);
+                            continue;
+                        }
+
+                        DirectoryInfo folderType = new DirectoryInfo(folderTypePath);
+                        DirectoryInfo[] applicationFolders = folderType.GetDirectories();
+
+                        for (int k = 0; k < applicationFolders.Length; k++)
+                        {
+                            subnode.children.Add(Models.Directory.UserFolder.NewNode(t, applicationFolders[k].Name));
+                            t++;
+                        }
+                        node.children.Add(subnode);
+                    }
+                    usersList.Add(node);
                 }
-                User.Add(node);
+
+                root.children = usersList;
+                return Json(root, JsonRequestBehavior.AllowGet);
             }
-            root.children = User;
-
-            return JsonConvert.SerializeObject(root);
+            catch (Exception ex)
+            {
+                // Ritornare un oggetto minimo di errore per il client
+                return Json(new { error = "Errore nella lettura delle cartelle utenti.", detail = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
         }
 
-        public string TableLista()
+        public JsonResult TableLista()
         {
-            var Table = Models.PrivateSettings.QuerySettingTable();
-
-            return JsonConvert.SerializeObject(Table);
+            try
+            {
+                var table = Models.PrivateSettings.QuerySettingTable();
+                return Json(table, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { error = "Errore QuerySettingTable", detail = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
         }
 
-        public string Tables(string Table)
+        public JsonResult Tables(string Table)
         {
-            var Field = Models.DBAction.HostProcessor.QueryField(Table, true);
-
-            return JsonConvert.SerializeObject(Field);
+            try
+            {
+                var field = Models.DBAction.HostProcessor.QueryField(Table, true);
+                return Json(field, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { error = "Errore QueryField", detail = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
         }
 
-        public string FormLista()
+        public JsonResult FormLista()
         {
-            var Form = Models.PrivateSettings.QuerySettingForm();
-
-            return JsonConvert.SerializeObject(Form);
+            try
+            {
+                var form = Models.PrivateSettings.QuerySettingForm();
+                return Json(form, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { error = "Errore QuerySettingForm", detail = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
         }
 
-        public string Forms(string View)
+        public JsonResult Forms(string View)
         {
-            var Field = Models.PrivateSettings.QuerySettingForm(View);
-
-            return JsonConvert.SerializeObject(Field);
+            try
+            {
+                var field = Models.PrivateSettings.QuerySettingForm(View);
+                return Json(field, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { error = "Errore QuerySettingForm(View)", detail = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
         }
 
-        public string LevelLista()
+        public JsonResult Levels()
         {
-            var LevelForm = Models.PrivateSettings.QueryLevelForm();
-
-            return JsonConvert.SerializeObject(LevelForm);
+            try
+            {
+                var forms = Models.PrivateSettings.QueryLevelForm();
+                return Json(forms, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { error = "Errore QueryLevelForm", detail = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
         }
 
         [HttpPost]
-        public string UpdateField(string Table, Models.PrivateSettings.Fields Data)
+        public JsonResult UpdateField(string Table, Models.PrivateSettings.Fields Data)
         {
-            int result = Models.PrivateSettings.QueryUpdateField(Table, Data);
-            Models.Directory.Upload Update = new Models.Directory.Upload();
+            try
+            {
+                int result = Models.PrivateSettings.QueryUpdateField(Table, Data);
+                Models.Directory.Upload update = new Models.Directory.Upload();
 
-            if (result==1)
-            {
-                Update.Success++;
+                if (result == 1)
+                {
+                    update.Success++;
+                }
+                else
+                {
+                    update.Error++;
+                }
+                return Json(update);
             }
-            else
+            catch (Exception ex)
             {
-                Update.Error++;
+                return Json(new { error = "Errore UpdateField", detail = ex.Message });
             }
-            return JsonConvert.SerializeObject(Update);
         }
 
         [HttpPost]
-        public string UpdateLevel(Models.PrivateSettings.LevelForm Data)
-        {         
-            int result = Models.PrivateSettings.QueryUpdateLevel(Data);
-            Models.Directory.Upload Update = new Models.Directory.Upload();
+        public JsonResult UpdateLevel(Models.PrivateSettings.LevelForm Data)
+        {
+            try
+            {
+                int result = Models.PrivateSettings.QueryUpdateLevel(Data);
+                Models.Directory.Upload update = new Models.Directory.Upload();
 
-            if (result == 1)
-            {
-                Update.Success++;
+                if (result == 1)
+                {
+                    update.Success++;
+                }
+                else
+                {
+                    update.Error++;
+                }
+                return Json(update);
             }
-            else
+            catch (Exception ex)
             {
-                Update.Error++;
+                return Json(new { error = "Errore UpdateLevel", detail = ex.Message });
             }
-            return JsonConvert.SerializeObject(Update);
         }
 
         [HttpPost]
-        public string UpdateForm(Models.PrivateSettings.Form Data)
+        public JsonResult UpdateForm(Models.PrivateSettings.Form Data)
         {
-            int result = Models.PrivateSettings.QueryUpdateForm(Data);
-            Models.Directory.Upload Update = new Models.Directory.Upload();
+            try
+            {
+                int result = Models.PrivateSettings.QueryUpdateForm(Data);
+                Models.Directory.Upload update = new Models.Directory.Upload();
 
-            if (result == 1)
-            {
-                Update.Success++;
+                if (result == 1)
+                {
+                    update.Success++;
+                }
+                else
+                {
+                    update.Error++;
+                }
+                return Json(update);
             }
-            else
+            catch (Exception ex)
             {
-                Update.Error++;
+                return Json(new { error = "Errore UpdateForm", detail = ex.Message });
             }
-            return JsonConvert.SerializeObject(Update);
         }
     }
 }

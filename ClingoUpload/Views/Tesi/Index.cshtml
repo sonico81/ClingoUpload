@@ -15,17 +15,6 @@
 </script>
 
 <div id="divUploadTesi" class="btn btn-success d-inline-block pt-4 upload TesiUploadBorder">Drop files</div>
-<div id="Customers" class="btn-group btn-group-toggle mt-2" data-toggle="buttons">
-    <label class="btn btn-success btn-lg">
-        <input type="radio" name="options" value="1" onclick="EnableBtn()"> AUSL
-    </label>
-    <label class="btn btn-success btn-lg">
-        <input type="radio" name="options" value="2" onclick="EnableBtn()"> Policlinico
-    </label>
-    <label class="btn btn-success btn-lg">
-        <input type="radio" name="options" value="3" onclick="EnableBtn()"> Sassuolo
-    </label>
-</div>
 <button type="button" id="singleFile" class="btn btn-success btn-lg mt-2" onclick="Process('TESI')" disabled><i class="fa fa-file-o" aria-hidden="true"></i> Processa</button>
 <button type="button" id="DownloadTemplate" class="btn btn-outline-success btn-lg mt-2" onclick="DownloadTemplate('TemplateTesi.xls')"><i class="fa fa-cloud-download" aria-hidden="true"></i> Download Template</button>
 <label class="d-inline-block Label">File:</label> <label id="FileNameValue" class="Value"></label>

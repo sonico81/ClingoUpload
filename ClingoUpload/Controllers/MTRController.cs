@@ -536,7 +536,7 @@ namespace ClingoUpload.Controllers
         }
 
         [HttpPost]
-        public string MTRProcess(int customer, string fileName, string folder)
+        public string MTRProcess(int customer, string fileName, string folder, string TypeOfControl)
         {
             string UserFolder = Models.GlobalVariable.UserFolder;
             string Root = Models.MTRModel.Root(UserFolder);
@@ -581,6 +581,7 @@ namespace ClingoUpload.Controllers
             cmd.Parameters.Add(new SqlParameter("@jsonfile", Convert.ToString(jsonfile)));
             cmd.Parameters.Add(new SqlParameter("@Inventario", Convert.ToString(Inventario)));
             cmd.Parameters.Add(new SqlParameter("@customer", Convert.ToString(customer)));
+            cmd.Parameters.Add(new SqlParameter("@TypeOfControl", Convert.ToString(TypeOfControl)));
             cmd.Parameters.Add(new SqlParameter("@DocumentXML", MTRDocument.InnerXml));
             SqlParameter Result = new SqlParameter("@Result", SqlDbType.Int);
             Result.Direction = ParameterDirection.Output;
@@ -627,7 +628,7 @@ namespace ClingoUpload.Controllers
         }
 
         [HttpPost]
-        public string MTRProcessAll(int customer)
+        public string MTRProcessAll(int customer, string TypeOfControl)
         {
             string UserFolder = Models.GlobalVariable.UserFolder;
             string Upload = Server.MapPath(Models.MTRModel.Upload(UserFolder));
@@ -636,7 +637,7 @@ namespace ClingoUpload.Controllers
 
             foreach (string fileName in ListaUpload)
             {
-                string resultProcess = MTRProcess(customer, fileName, "Upload");
+                string resultProcess = MTRProcess(customer, fileName, "Upload", TypeOfControl);
                 var Details = JsonConvert.DeserializeObject<Models.Directory.Upload>(resultProcess);
                 UploadsFile.Success = UploadsFile.Success + Details.Success;
                 UploadsFile.Error = UploadsFile.Error + Details.Error;

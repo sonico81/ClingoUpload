@@ -100,16 +100,10 @@ namespace ClingoUpload.Models
                 }
             }
 
-            /* ELENCO CAMPI FORM */
-            public static List<Models.PrivateSettings.Fields> QueryForm(string Table, bool Order)
+            /* ELENCO ASSOCIAZIONE LIVELLO-FORM */
+            public static List<Models.PrivateSettings.Fields> QueryLevel(string Level)
             {
-                string sOrder = " ";
-                if (Order)
-                {
-                    sOrder = " ORDER BY [Indice]";
-                }
-
-                string sql = @"SELECT [ID], [Indice], [Name], [Check], [Description] FROM " + Table + sOrder;
+                string sql = @"SELECT [ID], [UserLevel], [FormActive] FROM CUSUserForm WHERE [UserLevel] = '" + Level + "'";
 
                 using (IDbConnection cnn = new SqlConnection(ConfigurationManager.ConnectionStrings["ClingoUW"].ConnectionString))
                 {
